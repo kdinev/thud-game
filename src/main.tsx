@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import App from './app/app';
 import { routes } from "./app/app-routes";
+import { AuthProviderComponent } from './services/auth-context';
+import 'igniteui-webcomponents/themes/dark/bootstrap.css';
 import 'react-app-polyfill/ie11';
 
 const basename = import.meta.env.VITE_BASENAME || '/';
@@ -24,6 +26,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProviderComponent>
+      <RouterProvider router={router} />
+    </AuthProviderComponent>
   </StrictMode>
 )
